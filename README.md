@@ -1,0 +1,26 @@
+# base-packs
+
+Official reference and compliance operating-model packs for [Base](https://github.com/smithdak/base) (`>= 0.3.0`).
+
+## Available Packs
+
+| Pack | Version | Purpose |
+|---|---|---|
+| `security-review` | `1.0.0` | Consolidated capability-first AppSec review operating model (threat model, read-only security auditor, OWASP triage skill, gated remediation). |
+| `soc2-delivery` | `1.0.0` | Regulated change-control and SOC2 CC8.1 audit-readiness pack (change-control rules, independent compliance auditor, audit bundle skill, gated release pipeline). |
+
+## Adopt into Any Base Repository
+
+```console
+base start
+base adopt security-review --from https://github.com/smithdak/base-packs.git --ref v1.0.0
+base adopt soc2-delivery --from https://github.com/smithdak/base-packs.git --ref v1.0.0
+base check && base sync
+```
+
+Upgrade cleanly when a newer tagged release is published:
+
+```console
+base adopt security-review --from https://github.com/smithdak/base-packs.git --ref v1.1.0 --upgrade
+base check && base sync
+```
