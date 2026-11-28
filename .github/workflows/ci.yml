@@ -1,0 +1,58 @@
+name: Validate Packs
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Pack Validation & Adoption E2E
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Install Base via official GitHub Action
+        uses: smithdak/base@v0
+        with:
+          check-sync: "false"
+          scorecard: "false"
+          summary: "false"
+
+      - name: Validate every pack with base pack check
+        run: |
+          set -euo pipefail
+          for pack in packs/*; do
+            if [ -d "$pack" ]; then
+              echo "Checking $pack..."
+              base pack check "$pack"
+            fi
+          done
+
+      - name: End-to-end adopt, check, and sync across all targets
+        run: |
+          set -euo pipefail
+          TMP_REPO="$(mktemp -d)"
+          trap 'rm -rf "$TMP_REPO"' EXIT
+          git -C "$TMP_REPO" init -q
+          git -C "$TMP_REPO" config user.name "CI"
+          git -C "$TMP_REPO" config user.email "ci@example.com"
+          base --directory "$TMP_REPO" start
+          for pack in packs/*; do
+            if [ -d "$pack" ]; then
+              NAME="$(basename "$pack")"
+              echo "Adopting $NAME..."
+              base --directory "$TMP_REPO" adopt "$NAME" --from "$GITHUB_WORKSPACE"
+            fi
+          done
+          base --directory "$TMP_REPO" check
+          base --directory "$TMP_REPO" sync
+          base --directory "$TMP_REPO" sync --check
