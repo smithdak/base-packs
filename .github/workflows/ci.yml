@@ -21,7 +21,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Install Base via official GitHub Action
-        uses: smithdak/base@v0
+        uses: smithdak/base@v1
         with:
           check-sync: "false"
           scorecard: "false"
