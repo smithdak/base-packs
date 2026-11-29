@@ -2,7 +2,7 @@
 
 [![Validate Packs](https://github.com/smithdak/base-packs/actions/workflows/ci.yml/badge.svg)](https://github.com/smithdak/base-packs/actions/workflows/ci.yml)
 
-Official reference and compliance operating-model packs for [Base](https://github.com/smithdak/base) (`>= 0.3.0`).
+Official reference and compliance operating-model packs for [Base](https://github.com/smithdak/base) (`>= 0.3.0`; `base adopt --check-updates` and provenance-backed `--upgrade` without `--from` require Base `>= 0.9.0`).
 
 ## Available Packs
 
